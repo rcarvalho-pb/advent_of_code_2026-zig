@@ -3,6 +3,8 @@ const Io = std.Io;
 const Allocator = std.mem.Allocator;
 const Arena = std.heap.ArenaAllocator;
 
+const testing = std.testing;
+
 const print = std.debug.print;
 
 const getInput = @import("../helper/helper.zig").getInput;
@@ -108,4 +110,22 @@ pub fn part02(io: Io, allocator: Allocator, filepath: []const u8) !u32 {
     }
 
     return result;
+}
+
+test "part01" {
+    const io = testing.io;
+    const allocator = testing.allocator;
+    const filepath = "./input/day01/input.txt";
+
+    const res = try part01(io, allocator, filepath);
+    print("day 01 - part 01 | Result: {d}\n", .{res});
+}
+
+test "part02" {
+    const io = testing.io;
+    const allocator = testing.allocator;
+    const filepath = "./input/day01/input.txt";
+
+    const res = try part02(io, allocator, filepath);
+    print("day 02 - part 02 | Result: {d}\n", .{res});
 }
