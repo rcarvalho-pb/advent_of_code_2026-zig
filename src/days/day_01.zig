@@ -9,6 +9,8 @@ const print = std.debug.print;
 
 const getInput = @import("../helper/helper.zig").getInput;
 
+const FILEPATH = "./input/day01.txt";
+
 const Values = struct {
     key: []const u8 = "",
     value: u8 = 0,
@@ -115,17 +117,15 @@ pub fn part02(io: Io, allocator: Allocator, filepath: []const u8) !u32 {
 test "part01" {
     const io = testing.io;
     const allocator = testing.allocator;
-    const filepath = "./input/day01/input.txt";
 
-    const res = try part01(io, allocator, filepath);
+    const res = try part01(io, allocator, FILEPATH);
     print("day 01 - part 01 | Result: {d}\n", .{res});
 }
 
 test "part02" {
     const io = testing.io;
     const allocator = testing.allocator;
-    const filepath = "./input/day01/input.txt";
 
-    const res = try part02(io, allocator, filepath);
+    const res = try part02(io, allocator, FILEPATH);
     print("day 02 - part 02 | Result: {d}\n", .{res});
 }

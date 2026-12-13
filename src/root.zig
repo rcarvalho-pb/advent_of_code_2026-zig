@@ -9,6 +9,7 @@ const print = std.debug.print;
 
 comptime {
     _ = @import("days/day_01.zig");
+    _ = @import("days/day_02.zig");
 }
 
 test {
